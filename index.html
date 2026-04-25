@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INCY — Incyte Corporation | Financial Analysis & Valuation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --navy:   #0e1628;
+  --navy2:  #14213d;
+  --navy3:  #1c2e50;
+  --navy4:  #243660;
+  --amber:  #e8a020;
+  --amber2: #d4911a;
+  --amber3: #f5c060;
+  --amber-g:rgba(232,160,32,0.1);
+  --red:    #c0392b;
+  --red-lt: rgba(192,57,43,0.12);
+  --green:  #1a7a4a;
+  --green-lt:rgba(26,122,74,0.1);
+  --teal:   #0e7c8a;
+  --paper:  #fdf8f0;
+  --paper2: #f5efe2;
+  --paper3: #ede5d4;
+  --line:   #e0d5c0;
+  --ink:    #1a1208;
+  --ink2:   #2d2010;
+  --ink3:   #4a3820;
+  --muted:  #7a6850;
+  --muted2: #a0906a;
+  --white:  #ffffff;
+  --serif:  'Crimson Text', Georgia, serif;
+  --sans:   'Outfit', sans-serif;
+  --mono:   'DM Mono', monospace;
+  --shadow: 0 2px 20px rgba(14,22,40,0.12);
+  --shadow2:0 4px 32px rgba(14,22,40,0.18);
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── LAYOUT: SIDEBAR + MAIN ── */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+/* ════════ SIDEBAR ════════ */
+.sidebar {
+  background: var(--navy);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+}
+
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(232,160,32,0.3); }
+
+/* BUY BADGE */
+.buy-hero {
+  background: var(--amber);
+  padding: 28px 24px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.buy-hero::before {
+  content:'';
+  position:absolute;
+  top:-30px;right:-30px;
+  width:120px;height:120px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.07);
+  pointer-events:none;
+}
+
+.buy-ticker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(14,22,40,0.65);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.buy-word {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 0.9;
+  letter-spacing: -1px;
+}
+
+.buy-word em {
+  display: block;
+  font-size: 14px;
+  font-style: normal;
+  letter-spacing: 0.5px;
+  margin-top: 6px;
+  color: var(--navy2);
+  font-family: var(--sans);
+  font-weight: 500;
+}
+
+.buy-price {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.bp-item { text-align: left; }
+.bp-lbl {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 1.5px;
+  color: rgba(14,22,40,0.55);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+.bp-val {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+/* UPSIDE BLOCK */
+.upside-block {
+  background: var(--navy2);
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.upside-num {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--amber);
+  line-height: 1;
+}
+
+.upside-lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-top: 3px;
+}
+
+.upside-detail {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* SIDEBAR NAV */
+.sb-nav { flex: 1; padding: 12px 0; }
+
+.sb-section {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  padding: 12px 24px 6px;
+}
+
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  font-size: 12.5px;
+  font-weight: 400;
+  transition: background 0.2s, color 0.2s;
+  border-left: 2.5px solid transparent;
+  position: relative;
+}
+
+.sb-item:hover { background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.85); }
+.sb-item.active {
+  color: var(--amber);
+  border-left-color: var(--amber);
+  background: rgba(232,160,32,0.06);
+}
+
+.sb-num {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: rgba(255,255,255,0.2);
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.sb-item.active .sb-num { color: var(--amber3); }
+
+/* SIDEBAR FOOTER */
+.sb-foot {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.sb-foot-title {
+  font-family: var(--serif);
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.sb-foot-names {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: rgba(255,255,255,0.2);
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+}
+
+/* ════════ MAIN CONTENT ════════ */
+.main {
+  overflow-x: hidden;
+}
+
+/* TOPBAR */
+.topbar {
+  background: var(--navy2);
+  padding: 14px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(232,160,32,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.tb-company {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: white;
+  font-weight: 600;
+}
+
+.tb-meta {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.5px;
+}
+
+.tb-tags { display:flex; gap:10px; align-items:center; }
+
+.tb-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid rgba(232,160,32,0.3);
+  color: var(--amber3);
+  background: rgba(232,160,32,0.06);
+}
+
+/* PAGE SECTIONS */
+.page { display:none; padding: 32px 36px 60px; }
+.page.active { display:block; animation: fadeUp 0.3s ease; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── GRIDS ── */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.g6 { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+.mt16 { margin-top:16px; }
+.mt24 { margin-top:24px; }
+.mt32 { margin-top:32px; }
+
+/* ── SECTION TITLE ── */
+.sec-title {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.sec-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 22px;
+  font-style: italic;
+  font-family: var(--serif);
+}
+
+.divider-line {
+  height: 2px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+  margin-bottom: 24px;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.25s, transform 0.2s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow2);
+  transform: translateY(-1px);
+}
+
+.card-amber { border-top: 3px solid var(--amber); }
+.card-red   { border-top: 3px solid var(--red); }
+.card-green { border-top: 3px solid var(--green); }
+.card-navy  { border-top: 3px solid var(--navy); background:var(--navy); }
+
+/* ── KPI METRIC ── */
+.kpi {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kpi:hover { transform:translateY(-2px); box-shadow:var(--shadow2); }
+
+.kpi.k-red   { border-left-color: var(--red); }
+.kpi.k-green { border-left-color: var(--green); }
+.kpi.k-navy  { border-left-color: var(--navy); }
+.kpi.k-teal  { border-left-color: var(--teal); }
+
+.kpi-lbl {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 8px;
+}
+
+.kpi-val {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--amber2);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.kpi.k-red   .kpi-val { color: var(--red); }
+.kpi.k-green .kpi-val { color: var(--green); }
+.kpi.k-navy  .kpi-val { color: var(--navy); }
+.kpi.k-teal  .kpi-val { color: var(--teal); }
+.kpi.k-white .kpi-val { color: var(--ink); }
+
+.kpi-sub {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--muted2);
+}
+
+/* ── INVESTMENT THESIS ── */
+.thesis {
+  background: var(--navy);
+  padding: 32px 36px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.thesis::before {
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:4px;height:100%;
+  background: var(--amber);
+}
+
+.thesis::after {
+  content:'';
+  position:absolute;
+  bottom:-60px;right:-60px;
+  width:200px;height:200px;
+  border-radius:50%;
+  border:40px solid rgba(232,160,32,0.06);
+  pointer-events:none;
+}
+
+.thesis-lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--amber3);
+  margin-bottom: 12px;
+  padding-left: 16px;
+}
+
+.thesis-text {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-style: italic;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.75;
+  padding-left: 16px;
+  max-width: 78%;
+}
+
+.thesis-text strong { color: var(--amber3); font-style: normal; }
+
+.thesis-aside {
+  position: absolute;
+  right: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+.ta-val {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--amber);
+  line-height: 1;
+}
+
+.ta-lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+.ta-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--amber3);
+  margin-top: 3px;
+}
+
+/* ── TABLE ── */
+.tbl { width:100%; border-collapse:collapse; }
+
+.tbl th {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 14px;
+  text-align: left;
+  background: var(--paper2);
+  border-bottom: 2px solid var(--line);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tbl td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  vertical-align: middle;
+}
+
+.tbl tr:hover td { background: var(--amber-g); }
+
+.tbl .hl td {
+  background: rgba(232,160,32,0.07);
+  border-bottom: 1px solid rgba(232,160,32,0.2);
+}
+
+.tm  { font-family:var(--mono); }
+.tam { color:var(--amber2); font-family:var(--mono); font-weight:500; }
+.tgn { color:var(--green);  font-family:var(--mono); }
+.trd { color:var(--red);    font-family:var(--mono); }
+.tmu { color:var(--muted2); font-size:11.5px; }
+
+/* ── CHART CARD ── */
+.chart-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+
+.chart-hdr {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ── REVENUE DRIVERS ── */
+.driver-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.driver-row:last-child { border-bottom:none; }
+
+.driver-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--amber-g);
+  border: 1.5px solid rgba(232,160,32,0.3);
+  display: flex; align-items:center; justify-content:center;
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.driver-name {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.driver-pct {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--amber2);
+  letter-spacing: 1px;
+  background: var(--amber-g);
+  padding: 2px 7px;
+  display: inline-block;
+  border: 1px solid rgba(232,160,32,0.25);
+  margin-bottom: 5px;
+}
+
+.driver-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── BALANCE SHEET ── */
+.bs-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+.bs-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.bs-item:last-child { border-bottom:none; }
+.bs-name { font-size:12.5px; color:var(--ink3); }
+.bs-val  { font-family:var(--mono); font-size:12px; color:var(--navy); font-weight:500; }
+
+.bs-total {
+  background: var(--navy);
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.bs-total-lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.bs-total-val {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+/* ── FORCE ROWS ── */
+.force-row {
+  display: grid;
+  grid-template-columns: 160px 100px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.force-row:last-child { border-bottom:none; }
+
+.force-name {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.force-level {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  text-align: center;
+}
+
+.lv-high    { background:rgba(192,57,43,0.1);   color:var(--red);   border:1px solid rgba(192,57,43,0.25); }
+.lv-lowmod  { background:rgba(26,122,74,0.1);   color:var(--green); border:1px solid rgba(26,122,74,0.25); }
+.lv-med     { background:rgba(232,160,32,0.1);  color:var(--amber2);border:1px solid rgba(232,160,32,0.25); }
+
+.force-body { font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* ── GDPEST ── */
+.gdpest-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+
+.gd-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--amber);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.gd-card:hover { transform:translateY(-2px); }
+
+.gd-letter {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--amber3);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.gd-title {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.gd-list { list-style:none; }
+.gd-list li {
+  font-size: 11.5px;
+  color: var(--ink3);
+  padding: 3.5px 0 3.5px 12px;
+  position: relative;
+  line-height: 1.5;
+  border-bottom: 1px dotted var(--line);
+}
+.gd-list li:last-child { border-bottom:none; }
+.gd-list li::before {
+  content:'▸';
+  position:absolute; left:0;
+  color:var(--amber);
+  font-size:10px;
+}
+
+/* ── RISK MATRIX ── */
+.risk-matrix {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.risk-cell {
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.risk-cell:hover { transform:translateY(-2px); }
+
+.risk-cell.critical {
+  background: rgba(192,57,43,0.04);
+  border-color: rgba(192,57,43,0.25);
+  border-top: 2px solid var(--red);
+}
+
+.risk-cell.high {
+  background: rgba(232,160,32,0.04);
+  border-color: rgba(232,160,32,0.25);
+  border-top: 2px solid var(--amber);
+}
+
+.risk-cell.medium {
+  background: rgba(14,22,40,0.02);
+  border-color: var(--line);
+  border-top: 2px solid var(--navy);
+}
+
+.risk-cell.low {
+  background: rgba(26,122,74,0.03);
+  border-color: rgba(26,122,74,0.2);
+  border-top: 2px solid var(--green);
+}
+
+.risk-badge {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.risk-cell.critical .risk-badge { background:rgba(192,57,43,0.1);color:var(--red); }
+.risk-cell.high     .risk-badge { background:var(--amber-g);color:var(--amber2); }
+.risk-cell.medium   .risk-badge { background:rgba(14,22,40,0.07);color:var(--navy); }
+.risk-cell.low      .risk-badge { background:rgba(26,122,74,0.1);color:var(--green); }
+
+.risk-name {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.risk-body { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+/* ── DCF BOX ── */
+.dcf-box {
+  background: var(--navy);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dcf-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 8px;
+}
+
+.dcf-val {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-weight: 600;
+  color: var(--amber);
+  line-height: 1;
+}
+
+.dcf-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 8px;
+  line-height: 1.6;
+  font-style: italic;
+  font-family: var(--serif);
+}
+
+/* ── COMPETITOR TABLE ── */
+.comp-winner td { background: rgba(232,160,32,0.06); border-bottom:1px solid rgba(232,160,32,0.15); }
+
+/* ── ESG BARS ── */
+.esg-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.esg-label { width: 120px; font-size: 12.5px; color: var(--ink2); flex-shrink:0; font-family:var(--serif); font-weight:600; }
+.esg-track { flex:1; height:8px; background:var(--paper2); border-radius:0; }
+.esg-fill  { height:100%; width:0; transition:width 1.2s cubic-bezier(.4,0,.2,1); }
+.esg-pct   { font-family:var(--mono); font-size:11px; color:var(--muted); width:50px; text-align:right; flex-shrink:0; }
+
+/* ── CONCLUSION ── */
+.conclusion {
+  background: var(--navy);
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.con-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-style: italic;
+  color: white;
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+.con-points { list-style:none; }
+.con-points li {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.6);
+  padding: 5px 0 5px 16px;
+  position: relative;
+  line-height: 1.55;
+}
+
+.con-points li::before {
+  content:'→';
+  position:absolute; left:0;
+  color: var(--amber3);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.con-points li strong { color:rgba(255,255,255,0.9); }
+
+.con-buy {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.con-buy-word {
+  font-family: var(--serif);
+  font-size: 60px;
+  font-weight: 600;
+  color: var(--amber);
+  line-height: 1;
+}
+
+.con-buy-detail {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+/* ── FOOT ── */
+.foot {
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-top: 1px solid rgba(232,160,32,0.15);
+  padding: 10px 18px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--muted2);
+  margin-top: 14px;
+}
+
+/* ── SCROLL ── */
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background: var(--paper2); }
+::-webkit-scrollbar-thumb { background: var(--amber3); opacity:0.5; }
+
+/* ── CASH FLOW ROW ── */
+.cf-row {
+  display: grid;
+  grid-template-columns: 200px repeat(3,100px) 1fr;
+  gap: 0;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  font-size: 12.5px;
+}
+
+.cf-row:hover { background: var(--amber-g); }
+.cf-hdr { background: var(--paper2); font-family:var(--mono); font-size:9px; letter-spacing:1.8px; text-transform:uppercase; color:var(--muted); padding:9px 14px; }
+
+.cf-row.cf-total { background:rgba(232,160,32,0.06); font-weight:600; }
+.cf-row.cf-section { background:var(--paper2); font-family:var(--mono); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--amber2); padding:7px 14px; grid-template-columns:1fr; }
+
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════ -->
+<aside class="sidebar">
+
+  <!-- BUY HERO -->
+  <div class="buy-hero">
+    <div class="buy-ticker">INCY · NASDAQ</div>
+    <div class="buy-word">
+      BUY
+      <em>Recommendation</em>
+    </div>
+    <div class="buy-price">
+      <div class="bp-item">
+        <span class="bp-lbl">Current Price</span>
+        <span class="bp-val">$95.93</span>
+      </div>
+      <div class="bp-item" style="text-align:right;">
+        <span class="bp-lbl">Market Cap</span>
+        <span class="bp-val">$18.8B</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPSIDE -->
+  <div class="upside-block">
+    <div class="upside-num">+62%</div>
+    <div class="upside-lbl">Upside Potential</div>
+    <div class="upside-detail">DCF intrinsic value: $254.08<br>Stock undervalued vs. fundamentals</div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="sb-nav">
+    <div class="sb-section">Analysis</div>
+    <div class="sb-item active" onclick="go('overview',this)"><span class="sb-num">01</span> Overview</div>
+    <div class="sb-item"       onclick="go('financials',this)"><span class="sb-num">02</span> Financials</div>
+    <div class="sb-item"       onclick="go('valuation',this)"><span class="sb-num">03</span> DCF Valuation</div>
+    <div class="sb-item"       onclick="go('frameworks',this)"><span class="sb-num">04</span> GDPEST &amp; Porter's</div>
+    <div class="sb-item"       onclick="go('risks',this)"><span class="sb-num">05</span> Risk Analysis</div>
+    <div class="sb-item"       onclick="go('esg',this)"><span class="sb-num">06</span> ESG &amp; Conclusion</div>
+  </nav>
+
+  <!-- FOOT -->
+  <div class="sb-foot">
+    <div class="sb-foot-title">Incyte Corporation Financial Analysis</div>
+    <div class="sb-foot-names">
+      Lloyd Dsilva · Deepak Khandige<br>
+      Laura Muñoz · Erica Vittachi<br>
+      Qing Yan<br>
+      UCD Dublin — 2026
+    </div>
+  </div>
+
+</aside>
+
+<!-- ════════════════════════════════════
+     MAIN
+════════════════════════════════════ -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div>
+      <div class="tb-company">Incyte Corporation</div>
+      <div class="tb-meta">Yahoo Finance · Apr 11, 2026 &nbsp;|&nbsp; Therapeutic Areas: Hematology · Oncology · Inflammation &amp; Autoimmunity</div>
+    </div>
+    <div class="tb-tags">
+      <div class="tb-tag">INCY</div>
+      <div class="tb-tag">NASDAQ</div>
+      <div class="tb-tag">FY2025</div>
+    </div>
+  </div>
+
+  <!-- ════ PAGE 1: OVERVIEW ════ -->
+  <div class="page active" id="page-overview">
+
+    <div class="thesis">
+      <div class="thesis-lbl">Investment Thesis</div>
+      <div class="thesis-text">
+        Incyte demonstrates <strong>strong revenue growth and profitability</strong> supported by a robust pipeline and solid cash generation. Our DCF valuation indicates meaningful undervaluation — market caution reflects high dependence on Jakafi and its <strong>2028 patent expiry</strong>, potentially causing the market to undervalue Incyte's long-term pipeline potential.
+      </div>
+      <div class="thesis-aside">
+        <div class="ta-val">$254.08</div>
+        <div class="ta-lbl">DCF Intrinsic Value</div>
+        <div class="ta-sub">Undervalued by ~62%</div>
+      </div>
+    </div>
+
+    <!-- 6 KPI CARDS -->
+    <div class="g6">
+      <div class="kpi">
+        <div class="kpi-lbl">FY2025 Revenue</div>
+        <div class="kpi-val">$5.14B</div>
+        <div class="kpi-sub">+21.2% YoY</div>
+      </div>
+      <div class="kpi k-green">
+        <div class="kpi-lbl">Net Income</div>
+        <div class="kpi-val">$1.29B</div>
+        <div class="kpi-sub">vs $0.03B in FY2024</div>
+      </div>
+      <div class="kpi k-navy">
+        <div class="kpi-lbl">Gross Margin</div>
+        <div class="kpi-val">~91%</div>
+        <div class="kpi-sub">Specialty biopharma</div>
+      </div>
+      <div class="kpi k-teal">
+        <div class="kpi-lbl">Operating Cash Flow</div>
+        <div class="kpi-val">$1.41B</div>
+        <div class="kpi-sub">Self-funding growth</div>
+      </div>
+      <div class="kpi k-white">
+        <div class="kpi-lbl">EPS FY2025</div>
+        <div class="kpi-val" style="color:var(--ink)">$6.41</div>
+        <div class="kpi-sub">+4,173% YoY</div>
+      </div>
+      <div class="kpi k-red">
+        <div class="kpi-lbl">Patent Cliff</div>
+        <div class="kpi-val">2028</div>
+        <div class="kpi-sub">Jakafi IP expiry</div>
+      </div>
+    </div>
+
+    <div class="g2 mt24">
+      <!-- REVENUE DRIVERS -->
+      <div class="card card-amber">
+        <div class="chart-hdr" style="border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px;">Revenue Drivers</div>
+        <div class="driver-row">
+          <div class="driver-icon">💊</div>
+          <div>
+            <div class="driver-name">Jakafi (Ruxolitinib)</div>
+            <span class="driver-pct">~70% of Revenue</span>
+            <div class="driver-body">Core income source for myelofibrosis and polycythemia vera. Patent expiry 2028 creates the primary market overhang.</div>
+          </div>
+        </div>
+        <div class="driver-row">
+          <div class="driver-icon">🔬</div>
+          <div>
+            <div class="driver-name">Opzelura (Ruxolitinib cream)</div>
+            <span class="driver-pct">Fast-Growing</span>
+            <div class="driver-body">Dermatology segment — atopic dermatitis &amp; vitiligo. Key offset to Jakafi patent cliff. Growing 5% projected to 2030.</div>
+          </div>
+        </div>
+        <div class="driver-row">
+          <div class="driver-icon">🤝</div>
+          <div>
+            <div class="driver-name">Royalties (Novartis)</div>
+            <span class="driver-pct">High-Margin</span>
+            <div class="driver-body">Jakafi ex-US licensed to Novartis. High-margin royalty stream providing geographic revenue diversification.</div>
+          </div>
+        </div>
+        <div class="driver-row" style="border-bottom:none;">
+          <div class="driver-icon">💼</div>
+          <div>
+            <div class="driver-name">Collaborations (Eli Lilly)</div>
+            <span class="driver-pct">Milestone Revenue</span>
+            <div class="driver-body">Baricitinib royalty revenue. Subject to partner risk but provides high-margin milestone and licensing income.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVENUE CHART -->
+      <div class="chart-card">
+        <div class="chart-hdr">Total Revenue &amp; Net Income — FY2023 to FY2025</div>
+        <canvas id="revChart" height="220"></canvas>
+      </div>
+    </div>
+
+    <div class="foot">Therapeutic Areas: Hematology · Oncology · Inflammation &amp; Autoimmunity &nbsp;|&nbsp; Data Source: Incyte Corp FY2025 Annual Report · Yahoo Finance Apr 11, 2026</div>
+  </div>
+
+  <!-- ════ PAGE 2: FINANCIALS ════ -->
+  <div class="page" id="page-financials">
+
+    <div class="sec-title">Financial Analysis</div>
+    <div class="sec-sub">Key Ratios, Income Statement, Balance Sheet &amp; Cash Flows — FY2025</div>
+    <div class="divider-line"></div>
+
+    <!-- KEY RATIOS -->
+    <div class="g4">
+      <div class="kpi">
+        <div class="kpi-lbl">Current Ratio</div>
+        <div class="kpi-val">3.32x</div>
+        <div class="kpi-sub">Strong liquidity</div>
+      </div>
+      <div class="kpi k-green">
+        <div class="kpi-lbl">Net Profit Margin</div>
+        <div class="kpi-val">25.0%</div>
+        <div class="kpi-sub">FY2025 profitability</div>
+      </div>
+      <div class="kpi k-navy">
+        <div class="kpi-lbl">ROE</div>
+        <div class="kpi-val">24.9%</div>
+        <div class="kpi-sub">ROA: 18.5%</div>
+      </div>
+      <div class="kpi k-teal">
+        <div class="kpi-lbl">P/E Ratio</div>
+        <div class="kpi-val">13.93x</div>
+        <div class="kpi-sub">Moderate — market uncertain</div>
+      </div>
+    </div>
+
+    <!-- INCOME STATEMENT -->
+    <div class="sec-title mt32" style="font-size:20px;">Income Statement</div>
+    <div class="divider-line" style="margin-bottom:16px;"></div>
+
+    <div class="card mt16" style="overflow-x:auto;">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Revenue Metric</th>
+            <th>FY2023</th>
+            <th>FY2024</th>
+            <th>FY2025</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Total Revenue</td><td class="tm">$3.70B</td><td class="tm">$4.24B</td><td class="tam">$5.14B</td><td class="tgn">↑ Accelerating</td></tr>
+          <tr><td>Net Product Revenue</td><td class="tm">$3.17B</td><td class="tm">$3.62B</td><td class="tam">$4.35B</td><td class="tgn">↑ Steady expansion</td></tr>
+          <tr><td>Net Income</td><td class="tm">$0.60B</td><td class="trd">$0.03B</td><td class="tam">$1.29B</td><td class="tgn">↑ Sharp recovery</td></tr>
+          <tr class="hl"><td><strong>YoY Revenue Growth</strong></td><td class="tam">14.0%</td><td class="tam">14.8%</td><td class="tam">21.2%</td><td class="tgn">↑ Momentum building</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BALANCE SHEET + CHART -->
+    <div class="g2 mt24">
+      <div class="card card-amber">
+        <div class="chart-hdr" style="border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;">Balance Sheet — FY2025 Assets</div>
+        <div class="bs-item"><span class="bs-name">Cash &amp; Short-term Investments</span><span class="bs-val">$3,580M</span></div>
+        <div class="bs-item"><span class="bs-name">Receivables</span><span class="bs-val">$1,024M</span></div>
+        <div class="bs-item"><span class="bs-name">Other Current Assets</span><span class="bs-val">$419M</span></div>
+        <div class="bs-item"><span class="bs-name">Long-Term Investments</span><span class="bs-val">$48M</span></div>
+        <div class="bs-item"><span class="bs-name">PP&amp;E</span><span class="bs-val">$758M</span></div>
+        <div class="bs-item"><span class="bs-name">Intangibles</span><span class="bs-val">$250M</span></div>
+        <div class="bs-item"><span class="bs-name">Other Non-Current Assets</span><span class="bs-val">$879M</span></div>
+        <div class="bs-total"><span class="bs-total-lbl">Total Assets</span><span class="bs-total-val">$6,958M</span></div>
+
+        <div class="chart-hdr" style="border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;margin-top:20px;">Liabilities</div>
+        <div class="bs-item"><span class="bs-name">Accrued Liabilities</span><span class="bs-val">$526.4M</span></div>
+        <div class="bs-item"><span class="bs-name">Accounts Payable</span><span class="bs-val">$209.9M</span></div>
+        <div class="bs-item"><span class="bs-name">Other Current Liabilities</span><span class="bs-val">$778.9M</span></div>
+        <div class="bs-item"><span class="bs-name">Other Non-Current Liabilities</span><span class="bs-val">$245.1M</span></div>
+        <div class="bs-item"><span class="bs-name">Long-term Debt</span><span class="bs-val">$30.2M</span></div>
+        <div class="bs-total"><span class="bs-total-lbl">Total Liabilities</span><span class="bs-total-val">$1,790M</span></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-hdr">Cash Flow Analysis — FY2023 to FY2025</div>
+        <canvas id="cfChart" height="220"></canvas>
+
+        <div style="margin-top:18px;background:rgba(232,160,32,0.06);border:1px solid rgba(232,160,32,0.15);padding:14px 16px;">
+          <div style="font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber2);margin-bottom:8px;">Cash Flow Analysis</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">Incyte demonstrates a strong cash position with significantly more cash flow from operating activities than investing activities. Self-funding growth without reliance on external financing.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPETITOR COMPARISON -->
+    <div class="sec-title mt32" style="font-size:20px;">Industry Peer Comparison</div>
+    <div class="divider-line" style="margin-bottom:16px;"></div>
+
+    <div class="card" style="overflow-x:auto;">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Metric (2025)</th>
+            <th>Incyte (GAAP)</th>
+            <th>GSK (IFRS)</th>
+            <th>Jazz (GAAP)</th>
+            <th>Consideration for Incyte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="comp-winner"><td><strong>R&amp;D / Revenue</strong></td><td class="tam">39.9%</td><td class="tm">23.0%</td><td class="tm">18.3%</td><td class="tmu">More pipeline-intensive than both peers</td></tr>
+          <tr class="comp-winner"><td><strong>Gross Margin</strong></td><td class="tam">~91%</td><td class="tm">72.4%</td><td class="tm">87.5%</td><td class="tmu">Higher specialty-biopharma margins; GSK lower due to diversification</td></tr>
+          <tr class="comp-winner"><td><strong>Revenue Growth</strong></td><td class="tam">21.2%</td><td class="tm">4% AER</td><td class="tm">5.0%</td><td class="tmu">Growing much faster, but with greater concentration risk</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="foot">Sources: Incyte Corp FY2025 Annual Report · GSK IFRS Accounts · Jazz Pharmaceuticals Annual Report 2025</div>
+  </div>
+
+  <!-- ════ PAGE 3: VALUATION ════ -->
+  <div class="page" id="page-valuation">
+
+    <div class="sec-title">DCF Valuation</div>
+    <div class="sec-sub">10-Year Discounted Cash Flow Model — Intrinsic value analysis vs market price</div>
+    <div class="divider-line"></div>
+
+    <div class="dcf-box">
+      <div>
+        <div class="dcf-label">DCF Intrinsic Value per Share</div>
+        <div class="dcf-val">$254.08</div>
+        <div class="dcf-sub">vs current market price of $95.93 — stock is undervalued by approximately 62%, representing significant upside potential for long-term investors.</div>
+      </div>
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div>
+            <div style="font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:6px;">Current Price</div>
+            <div style="font-family:var(--serif);font-size:24px;color:white;">$95.93</div>
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:6px;">Upside</div>
+            <div style="font-family:var(--serif);font-size:24px;color:var(--amber);">+62%</div>
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:6px;">Recommendation</div>
+            <div style="font-family:var(--serif);font-size:24px;color:var(--amber);">BUY</div>
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:6px;">Market Cap</div>
+            <div style="font-family:var(--serif);font-size:24px;color:white;">$18.8B</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <!-- DCF ASSUMPTIONS -->
+      <div class="card card-amber">
+        <div class="chart-hdr" style="border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;">DCF Model Assumptions</div>
+        <table class="tbl">
+          <thead>
+            <tr><th>Assumption</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Risk-Free Rate</td><td class="tam">4.29%</td></tr>
+            <tr><td>Beta (β)</td><td class="tm">0.84</td></tr>
+            <tr><td>Equity Risk Premium</td><td class="tm">5.5%</td></tr>
+            <tr class="hl"><td><strong>WACC (Cost of Equity)</strong></td><td class="tam"><strong>8.91%</strong></td></tr>
+            <tr><td>Terminal Growth Rate</td><td class="tm">2.5%</td></tr>
+            <tr><td>Tax Rate</td><td class="tm">22.69%</td></tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:16px;background:var(--paper2);padding:14px;border:1px solid var(--line);">
+          <div style="font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber2);margin-bottom:8px;">Model Logic</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">Jakafi sales assumed to slow from 11% → 8% by 2027 as patent cliff approaches. Opzelura and Jakafi XR projected to rise steadily at 5% rate by 2030 as the dermatology segment matures.</div>
+        </div>
+      </div>
+
+      <!-- DCF CHART -->
+      <div class="chart-card">
+        <div class="chart-hdr">Valuation Bridge — Current vs Intrinsic Value</div>
+        <canvas id="valChart" height="220"></canvas>
+      </div>
+    </div>
+
+    <!-- DRIVERS OF UNDERVALUING -->
+    <div class="g2 mt24">
+      <div class="card card-red">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:14px;">Drivers of Undervaluing</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:6px;height:6px;background:var(--red);margin-top:6px;flex-shrink:0;border-radius:50%;"></div>
+            <div style="font-size:12.5px;color:var(--ink3);line-height:1.65;"><strong>Overestimate of Jakafi patent cliff weight</strong> — market pricing in worst-case scenario for 2028 generic entry</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:6px;height:6px;background:var(--red);margin-top:6px;flex-shrink:0;border-radius:50%;"></div>
+            <div style="font-size:12.5px;color:var(--ink3);line-height:1.65;"><strong>Market uncertainty of Opzelura sales</strong> — dermatology ramp-up timeline being discounted too heavily</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:6px;height:6px;background:var(--red);margin-top:6px;flex-shrink:0;border-radius:50%;"></div>
+            <div style="font-size:12.5px;color:var(--ink3);line-height:1.65;"><strong>Short-term earnings miss</strong> — Q4 2025 EPS $1.80 vs $1.92 expected; created near-term negative sentiment</div>
+          </div>
+        </div>
+      </div>
+      <div class="card card-green">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:14px;">Upside Potential</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:6px;height:6px;background:var(--green);margin-top:6px;flex-shrink:0;border-radius:50%;"></div>
+            <div style="font-size:12.5px;color:var(--ink3);line-height:1.65;"><strong>Opzelura growth offsets Jakafi decline</strong> — strong Q-o-Q momentum in dermatology providing a natural revenue bridge</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:6px;height:6px;background:var(--green);margin-top:6px;flex-shrink:0;border-radius:50%;"></div>
+            <div style="font-size:12.5px;color:var(--ink3);line-height:1.65;"><strong>Pipeline diversification</strong> — late-stage assets in autoimmunity and oncology reduce single-product dependency over time</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:6px;height:6px;background:var(--green);margin-top:6px;flex-shrink:0;border-radius:50%;"></div>
+            <div style="font-size:12.5px;color:var(--ink3);line-height:1.65;"><strong>Cash-generative business</strong> — $1.41B OCF self-funds R&amp;D and potential M&amp;A to accelerate pipeline build-out</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">DCF model built by the Group. Assumptions: Risk-free rate 4.29% · Beta 0.84 · ERP 5.5% · WACC 8.91% · TGR 2.5% · Tax 22.69%</div>
+  </div>
+
+  <!-- ════ PAGE 4: FRAMEWORKS ════ -->
+  <div class="page" id="page-frameworks">
+
+    <div class="sec-title">GDPEST Analysis</div>
+    <div class="sec-sub">Macro-environmental forces shaping Incyte's strategic landscape</div>
+    <div class="divider-line"></div>
+
+    <div class="gdpest-grid">
+      <div class="gd-card">
+        <div class="gd-letter">G</div>
+        <div class="gd-title">Global</div>
+        <ul class="gd-list">
+          <li>Products marketed across US, Europe, Canada</li>
+          <li>Jakafi ex-US licensed via Novartis partnership</li>
+          <li>EU HQ expansion broadening geographic reach</li>
+        </ul>
+      </div>
+      <div class="gd-card">
+        <div class="gd-letter">D</div>
+        <div class="gd-title">Demographic</div>
+        <ul class="gd-list">
+          <li>Ageing population increases oncology &amp; haematology demand</li>
+          <li>Expansion into paediatric approvals broadening market</li>
+          <li>Chronic disease burden rising — structural tailwind</li>
+        </ul>
+      </div>
+      <div class="gd-card">
+        <div class="gd-letter">P</div>
+        <div class="gd-title">Political</div>
+        <ul class="gd-list">
+          <li>Drug pricing reforms — IRA &amp; Most Favoured Nations</li>
+          <li>Pressure on high-cost drugs like Jakafi</li>
+          <li>Regulatory scrutiny of JAK inhibitor safety profile</li>
+        </ul>
+      </div>
+      <div class="gd-card">
+        <div class="gd-letter">E</div>
+        <div class="gd-title">Economic</div>
+        <ul class="gd-list">
+          <li>$5.1B revenue (2025) with Jakafi dependence</li>
+          <li>High R&amp;D costs (~$12B per drug to market)</li>
+          <li>Strong cash generation supports self-funded growth</li>
+        </ul>
+      </div>
+      <div class="gd-card">
+        <div class="gd-letter">S</div>
+        <div class="gd-title">Social</div>
+        <ul class="gd-list">
+          <li>Growing patient advocacy in rare disease areas</li>
+          <li>HS TRUTHS awareness and access programmes</li>
+          <li>~295k patients treated · ~250k in assistance programs</li>
+        </ul>
+      </div>
+      <div class="gd-card">
+        <div class="gd-letter">T</div>
+        <div class="gd-title">Technological</div>
+        <ul class="gd-list">
+          <li>Shift to biologics and targeted therapies</li>
+          <li>AI-driven drug discovery (Genesis collaboration)</li>
+          <li>Digital health platforms accelerating patient access</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-title mt32">Porter's Five Forces</div>
+    <div class="sec-sub">Structural industry analysis for the JAK inhibitor &amp; biopharma competitive landscape</div>
+    <div class="divider-line"></div>
+
+    <div class="card">
+      <div class="force-row">
+        <div class="force-name">Threat of Competitors</div>
+        <span class="force-level lv-high">High</span>
+        <div class="force-body">Competes with Bristol Myers Squibb, GSK, Novartis, Roche with overlapping pipelines. GSK's Ojjaara (momelotinib) directly competes with Jakafi in myelofibrosis — a critical market segment.</div>
+      </div>
+      <div class="force-row">
+        <div class="force-name">Threat of New Entrants</div>
+        <span class="force-level lv-lowmod">Low–Moderate</span>
+        <div class="force-body">High R&D costs (~$12B per drug), strong regulatory barriers and long development timelines create high barriers to entry. However semaglutide-style breakthroughs can disrupt incumbents rapidly.</div>
+      </div>
+      <div class="force-row">
+        <div class="force-name">Supplier Power</div>
+        <span class="force-level lv-med">Medium</span>
+        <div class="force-body">Reliance on contract manufacturers and raw material supply chains impacts margins. Limited supplier alternatives for specialty active pharmaceutical ingredients creates some vulnerability.</div>
+      </div>
+      <div class="force-row">
+        <div class="force-name">Buyer Power</div>
+        <span class="force-level lv-high">High</span>
+        <div class="force-body">Governments, insurers and hospitals control pricing and reimbursement decisions. IRA pricing negotiations create ongoing downward pressure on specialty drug pricing across the US market.</div>
+      </div>
+      <div class="force-row">
+        <div class="force-name">Threat of Substitutes</div>
+        <span class="force-level lv-high">High</span>
+        <div class="force-body">Many alternative therapies exist. Price and efficacy drive prescribing decisions. Jakafi generics enter market in 2028 due to patent expiry — most significant near-term substitute threat.</div>
+      </div>
+    </div>
+
+    <div class="foot">Sources: PortersFiveForces.com · Bristol Myers Squibb · GSK Annual Report 2025 · Novartis · Roche</div>
+  </div>
+
+  <!-- ════ PAGE 5: RISK ════ -->
+  <div class="page" id="page-risks">
+
+    <div class="sec-title">Risk Analysis</div>
+    <div class="sec-sub">Six key risk factors identified, assessed and mapped by impact and probability</div>
+    <div class="divider-line"></div>
+
+    <!-- RISK MATRIX -->
+    <div class="risk-matrix">
+      <div class="risk-cell critical">
+        <div class="risk-badge">High Impact · High Prob.</div>
+        <div class="risk-name">Patent Cliff Risk</div>
+        <div class="risk-body">JAKAFI IP expiry 2028 → generic competition enters. ~70% of revenue at risk. Primary driver of current market undervaluation.</div>
+      </div>
+      <div class="risk-cell high">
+        <div class="risk-badge">High Impact · Med Prob.</div>
+        <div class="risk-name">Pipeline Failure</div>
+        <div class="risk-body">Late-stage pipeline failures (operational). Concentration risk in JAK inhibitor platform. Single therapeutic area dependency.</div>
+      </div>
+      <div class="risk-cell high">
+        <div class="risk-badge">Med Impact · High Prob.</div>
+        <div class="risk-name">Pricing Pressure</div>
+        <div class="risk-body">US Inflation Reduction Act drug pricing negotiations. Government and insurer pressure on high-cost Jakafi reimbursement.</div>
+      </div>
+      <div class="risk-cell medium">
+        <div class="risk-badge">Med Impact · Low Prob.</div>
+        <div class="risk-name">Eli Lilly Dependency</div>
+        <div class="risk-body">Royalty revenue from baricitinib subject to partner risk. Lilly strategic decisions could impact milestone and royalty income.</div>
+      </div>
+      <div class="risk-cell high">
+        <div class="risk-badge">High Impact · Med Prob.</div>
+        <div class="risk-name">Regulatory Risk</div>
+        <div class="risk-body">Ongoing FDA scrutiny of JAK inhibitor class regarding safety signals. Black box warning already in place — may limit prescribing.</div>
+      </div>
+      <div class="risk-cell medium">
+        <div class="risk-badge">Med Impact · Med Prob.</div>
+        <div class="risk-name">Competition Risk</div>
+        <div class="risk-body">Momelotinib (GSK) and Pacritinib (CTI Biopharma) directly compete with Jakafi. Opzelura faces competitive dermatology pipeline.</div>
+      </div>
+    </div>
+
+    <!-- RISK DETAIL TABLE -->
+    <div class="card mt24" style="overflow-x:auto;">
+      <div class="chart-hdr" style="border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;">Key Risk Factors — Detailed Assessment</div>
+      <table class="tbl">
+        <thead>
+          <tr><th>Risk Factor</th><th>Driver</th><th>Impact</th><th>Probability</th><th>Mitigation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Patent Cliff</td><td>JAKAFI IP expiry 2028</td><td class="trd">High</td><td class="trd">High</td><td class="tmu">Opzelura growth, pipeline diversification</td></tr>
+          <tr><td>Pipeline Concentration</td><td>Late-stage pipeline failures</td><td class="trd">High</td><td class="tam">Medium</td><td class="tmu">Multiple therapeutic area expansion</td></tr>
+          <tr><td>Regulatory</td><td>JAK inhibitor safety scrutiny</td><td class="trd">High</td><td class="tam">Medium</td><td class="tmu">Label management, post-marketing studies</td></tr>
+          <tr><td>Pricing Pressure</td><td>US IRA negotiations</td><td class="tam">Medium</td><td class="trd">High</td><td class="tmu">Access programmes, volume strategy</td></tr>
+          <tr><td>Eli Lilly Dependency</td><td>Baricitinib royalty risk</td><td class="tam">Medium</td><td class="tgn">Low</td><td class="tmu">Revenue diversification underway</td></tr>
+          <tr class="hl"><td><strong>Competition</strong></td><td>GSK Ojjaara, CTI Pacritinib</td><td class="tam">Medium</td><td class="tam">Medium</td><td class="tmu">Jakafi label, switching costs, physician loyalty</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="foot">Sources: Incyte Corp FY2025 10-K · Q4 2025 Earnings Call · FDA Drug Safety Communications</div>
+  </div>
+
+  <!-- ════ PAGE 6: ESG & CONCLUSION ════ -->
+  <div class="page" id="page-esg">
+
+    <div class="sec-title">ESG Analysis</div>
+    <div class="sec-sub">Environmental, Social &amp; Governance — Governance is the most financially relevant ESG factor</div>
+    <div class="divider-line"></div>
+
+    <div class="g3">
+      <div class="card card-green">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:12px;">Environmental</div>
+        <div style="font-family:var(--serif);font-size:13px;font-style:italic;color:var(--muted);margin-bottom:12px;">Low Impact · Long-term sustainability focus</div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.7;">Emissions reduction in Scope 1 &amp; 2 underway. Improving Scope 3 tracking methodology. Manufacturing efficiency programmes in place across production facilities.</div>
+      </div>
+      <div class="card card-amber">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--amber2);margin-bottom:12px;">Social</div>
+        <div style="font-family:var(--serif);font-size:13px;font-style:italic;color:var(--muted);margin-bottom:12px;">Medium Impact · Patient access programmes</div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.7;">~295,000 patients treated globally. ~250,000 patients supported via financial assistance programs. HS TRUTHS awareness campaigns driving hidradenitis suppurativa recognition.</div>
+      </div>
+      <div class="card card-navy">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--amber3);margin-bottom:12px;">Governance</div>
+        <div style="font-family:var(--serif);font-size:13px;font-style:italic;color:rgba(255,255,255,0.5);margin-bottom:12px;">High Impact · Most financially relevant</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.7;">Strong board oversight with executive compensation linked to ESG performance. Transparent disclosure and shareholder alignment. Most material ESG dimension for investor decision-making.</div>
+      </div>
+    </div>
+
+    <div class="chart-card mt24">
+      <div class="chart-hdr">ESG Materiality — Relative Financial Impact</div>
+      <div style="padding:8px 0;">
+        <div class="esg-bar-wrap">
+          <div class="esg-label">Governance</div>
+          <div class="esg-track"><div class="esg-fill" data-w="90" style="background:var(--navy);"></div></div>
+          <div class="esg-pct">High</div>
+        </div>
+        <div class="esg-bar-wrap">
+          <div class="esg-label">Social</div>
+          <div class="esg-track"><div class="esg-fill" data-w="55" style="background:var(--amber);"></div></div>
+          <div class="esg-pct">Medium</div>
+        </div>
+        <div class="esg-bar-wrap">
+          <div class="esg-label">Environmental</div>
+          <div class="esg-track"><div class="esg-fill" data-w="25" style="background:var(--green);"></div></div>
+          <div class="esg-pct">Low</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;background:rgba(232,160,32,0.06);border-left:3px solid var(--amber);padding:12px 14px;">
+        <strong style="font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber2);">Insight</strong>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.65;">Governance is the most financially relevant ESG factor, directly impacting capital allocation, R&amp;D prioritisation, and executive incentives. Environmental and social factors support long-term sustainability and license to operate.</div>
+      </div>
+    </div>
+
+    <!-- CONCLUSION -->
+    <div class="conclusion">
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:2.5px;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:12px;">Conclusion</div>
+        <div class="con-title">Strong fundamentals, undervalued by the market.</div>
+        <ul class="con-points">
+          <li><strong>Strong revenue growth and profitability</strong> supported by a robust pipeline and solid cash generation</li>
+          <li><strong>DCF valuation of $254.08</strong> indicates undervaluation and meaningful +62% upside potential</li>
+          <li><strong>Market caution reflects Jakafi dependence</strong> and 2028 patent expiry — potentially undervaluing long-term pipeline</li>
+          <li><strong>Opzelura growth trajectory</strong> is the key variable that can offset the Jakafi patent cliff</li>
+          <li><strong>Recommendation: BUY</strong> with long-term value dependent on successful pipeline execution</li>
+        </ul>
+      </div>
+      <div class="con-buy">
+        <div class="con-buy-word">BUY</div>
+        <div style="font-family:var(--serif);font-size:20px;color:rgba(255,255,255,0.5);font-style:italic;margin-top:4px;">INCY · NASDAQ</div>
+        <div class="con-buy-detail">Target: $254.08 · Current: $95.93<br>UCD Dublin · Group Analysis · 2026</div>
+      </div>
+    </div>
+
+    <div class="foot">Sources: Incyte Corp FY2025 Annual Report · Q4 2025 Earnings Call · Yahoo Finance Apr 11, 2026 · FDA Drug Safety · ESG Report 2025</div>
+  </div>
+
+</div><!-- .main -->
+</div><!-- .layout -->
+
+<script>
+/* ── TAB SWITCHING ── */
+function go(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(s => s.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  el.classList.add('active');
+  if (id === 'financials') initFinCharts();
+  if (id === 'valuation')  initValChart();
+  if (id === 'esg')        animateESG();
+}
+
+/* ── CHART DEFAULTS ── */
+Chart.defaults.color = '#7a6850';
+Chart.defaults.borderColor = 'rgba(232,160,32,0.1)';
+Chart.defaults.font.family = "'Outfit', sans-serif";
+Chart.defaults.font.size = 11;
+
+/* ── REVENUE CHART (OVERVIEW) ── */
+(function(){
+  const ctx = document.getElementById('revChart')?.getContext('2d');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['FY2023','FY2024','FY2025'],
+      datasets: [
+        {
+          label: 'Revenue ($B)',
+          data: [3.70, 4.24, 5.14],
+          backgroundColor: 'rgba(232,160,32,0.75)',
+          borderColor: '#d4911a',
+          borderWidth: 1,
+          borderRadius: 2,
+          yAxisID: 'y',
+        },
+        {
+          label: 'Net Income ($B)',
+          data: [0.60, 0.03, 1.29],
+          backgroundColor: 'rgba(14,22,40,0.75)',
+          borderColor: '#0e1628',
+          borderWidth: 1,
+          borderRadius: 2,
+          yAxisID: 'y',
+        }
+      ]
+    },
+    options: {
+      responsive:true,
+      plugins:{ legend:{ position:'bottom', labels:{ padding:14 } } },
+      scales:{
+        y:{ grid:{color:'rgba(232,160,32,0.08)'}, ticks:{ callback: v=>'$'+v+'B' } },
+        x:{ grid:{display:false} }
+      }
+    }
+  });
+})();
+
+/* ── FIN CHARTS ── */
+let finDone = false;
+function initFinCharts() {
+  if (finDone) return; finDone = true;
+
+  const ctx = document.getElementById('cfChart')?.getContext('2d');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['FY2023','FY2024','FY2025'],
+      datasets: [
+        {
+          label: 'Operating CF ($M)',
+          data: [496.4, 335.3, 1413.5],
+          backgroundColor: 'rgba(232,160,32,0.8)',
+          borderColor: '#d4911a',
+          borderWidth: 1,
+          borderRadius: 2,
+        },
+        {
+          label: 'Net Income ($M)',
+          data: [597.5, 32.6, 1286.7],
+          backgroundColor: 'rgba(14,22,40,0.7)',
+          borderColor: '#0e1628',
+          borderWidth: 1,
+          borderRadius: 2,
+        },
+        {
+          label: 'Investing CF ($M)',
+          data: [-207.7, 157.5, -102.6],
+          backgroundColor: 'rgba(192,57,43,0.6)',
+          borderColor: '#c0392b',
+          borderWidth: 1,
+          borderRadius: 2,
+        }
+      ]
+    },
+    options: {
+      responsive:true,
+      plugins:{ legend:{ position:'bottom', labels:{ padding:14 } } },
+      scales:{
+        y:{ grid:{color:'rgba(232,160,32,0.08)'}, ticks:{ callback: v=>'$'+v+'M' } },
+        x:{ grid:{display:false} }
+      }
+    }
+  });
+}
+
+/* ── VALUATION CHART ── */
+let valDone = false;
+function initValChart() {
+  if (valDone) return; valDone = true;
+
+  const ctx = document.getElementById('valChart')?.getContext('2d');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Current Price', 'DCF Intrinsic Value', 'Upside Gap'],
+      datasets: [{
+        data: [95.93, 254.08, 158.15],
+        backgroundColor: [
+          'rgba(14,22,40,0.7)',
+          'rgba(232,160,32,0.85)',
+          'rgba(26,122,74,0.65)',
+        ],
+        borderColor: ['#0e1628','#d4911a','#1a7a4a'],
+        borderWidth: 1,
+        borderRadius: 3,
+      }]
+    },
+    options: {
+      responsive:true,
+      plugins:{
+        legend:{display:false},
+        tooltip:{ callbacks:{ label: c => ' $'+c.raw.toFixed(2) } }
+      },
+      scales:{
+        y:{ grid:{color:'rgba(232,160,32,0.08)'}, ticks:{ callback: v=>'$'+v } },
+        x:{ grid:{display:false} }
+      }
+    }
+  });
+}
+
+/* ── ESG BAR ANIMATION ── */
+function animateESG() {
+  document.querySelectorAll('.esg-fill').forEach(el => {
+    const w = el.getAttribute('data-w');
+    setTimeout(() => { el.style.width = w + '%'; }, 300);
+  });
+}
+</script>
+</body>
+</html>
